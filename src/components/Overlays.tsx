@@ -1,5 +1,7 @@
 "use client";
 
+import { staticDemo } from "@/lib/deployment";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -253,7 +255,7 @@ export function CartDrawer() {
   const lines = cart
     .map((line) => ({ line, product: PRODUCTS.find((p) => p.id === line.id) }))
     .filter((entry) => entry.product);
-  const total = cartTotal + (cartTotal > 0 ? DELIVERY : 0);
+  const total = cartTotal + (cartTotal > 0 && cartTotal < 150 ? DELIVERY : 0);
 
   async function placeOrder() {
     if (!form.customer || !form.email.includes("@") || !form.address) {
@@ -262,26 +264,34 @@ export function CartDrawer() {
     }
     setPlacing(true);
     try {
-      const res = await fetch("/api/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...form,
-          total,
-          items: cart.map((line) => ({
-            productId: line.id,
-            quantity: line.qty,
-            unitPrice: productById(line.id)?.price ?? 0,
-            name: productById(line.id)?.name ?? line.id,
-          })),
-        }),
-      });
-      const data = (await res.json()) as { reference?: string };
-      setReference(data.reference ?? "TV-DEMO");
+      if (staticDemo) {
+        setReference(`TV-DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`);
+      } else {
+        const res = await fetch("/api/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...form,
+            total,
+            items: lines.map(({ line, product }) => ({
+              productId: line.id,
+              quantity: line.qty,
+              unitPrice: product!.price,
+              name: product!.name,
+            })),
+          }),
+        });
+        if (!res.ok) throw new Error("Checkout failed");
+        const data = await res.json();
+        if (!data.ok || !data.reference) throw new Error("Missing order reference");
+        setReference(data.reference);
+      }
     } catch {
-      setReference("TV-DEMO");
+      notify("Checkout could not finish. Your cart is ready to try again.");
+      return;
+    } finally {
+      setPlacing(false);
     }
-    setPlacing(false);
     setStep("done");
     clearCart();
   }
@@ -442,8 +452,7 @@ export function CartDrawer() {
               </div>
 
               <p className="rounded-xl bg-warm px-4 py-3 text-[11px] leading-relaxed text-slate-ink">
-                This is a university prototype — no real payment is processed and no
-                data leaves your browser.
+                University demo. Use sample delivery details. Payments and deliveries are simulated.
               </p>
             </div>
           ) : null}
@@ -458,8 +467,7 @@ export function CartDrawer() {
                   Order {reference} confirmed
                 </p>
                 <p className="mt-2 max-w-[280px] text-[13px] leading-relaxed text-slate-ink">
-                  Your items are being prepared at the TECHVERSE showroom. A
-                  confirmation was sent to {form.email || "your inbox"}.
+                  Your demo checkout is complete. Keep the reference above for your records.
                 </p>
               </div>
               <div className="flex gap-2">

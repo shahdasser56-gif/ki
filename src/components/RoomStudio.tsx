@@ -1,5 +1,7 @@
 "use client";
 
+import { useRoomSelection } from "@/lib/room-selection";
+
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -43,7 +45,7 @@ export function RoomStudio({ slug }: Props) {
   const [category, setCategory] = useState<string>("All");
   const [sort, setSort] = useState<"featured" | "asc" | "desc">("featured");
   const [inStockOnly, setInStockOnly] = useState(false);
-  const [selection, setSelection] = useState<Record<string, number>>({});
+  const { selection, setSelection, saveRoom } = useRoomSelection(slug, notify);
   const [highlight, setHighlight] = useState<string | null>(null);
   const [swapping, setSwapping] = useState<string | null>(null);
 
@@ -617,28 +619,7 @@ export function RoomStudio({ slug }: Props) {
 
                   <button
                     type="button"
-                    onClick={async () => {
-                      const ids = selectedLines.map((line) => line.product.id);
-                      try {
-                        const res = await fetch("/api/saved-rooms", {
-                          method: "POST",
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({
-                            roomSlug: room.slug,
-                            productIds: ids.length ? ids : routerProducts.map((p) => p.id),
-                            total: selectionTotal,
-                          }),
-                        });
-                        const data = (await res.json()) as { persisted?: boolean };
-                        notify(
-                          data.persisted
-                            ? `${room.name} saved to your collection`
-                            : `${room.name} saved locally (offline mode)`,
-                        );
-                      } catch {
-                        notify(`${room.name} saved locally (offline mode)`);
-                      }
-                    }}
+                    onClick={saveRoom}
                     className="btn btn-ghost mt-2.5 w-full rounded-full px-6 py-3 text-[13px]"
                   >
                     <Save className="h-4 w-4" />

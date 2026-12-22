@@ -1,3 +1,5 @@
+import { assetUrl } from "@/lib/deployment";
+
 export type ProductTag = "best" | "new" | "sale";
 
 export type Product = {
@@ -37,7 +39,7 @@ export const ROOMS: Room[] = [
     tagline: "Cinema, sound and calm",
     description:
       "Where the whole house gathers. Big-picture entertainment, room-filling sound and quiet automation that keeps the evening effortless.",
-    image: "/images/room-living.png",
+    image: assetUrl("/images/room-living.webp"),
     tint: "#E1F3FF",
     ink: "#2C3BD6",
   },
@@ -48,7 +50,7 @@ export const ROOMS: Room[] = [
     tagline: "Focus from nine to five",
     description:
       "A workstation that carries a full working day: crisp displays, all-day battery, tactile input and audio that keeps the calls clear.",
-    image: "/images/room-office.png",
+    image: assetUrl("/images/room-office.webp"),
     tint: "#E8E5FF",
     ink: "#485BFF",
   },
@@ -59,7 +61,7 @@ export const ROOMS: Room[] = [
     tagline: "Frames, light and immersion",
     description:
       "High refresh rates, mechanical precision and lighting that reacts to the game. Built for the sessions that run past midnight.",
-    image: "/images/room-gaming.png",
+    image: assetUrl("/images/room-gaming.webp"),
     tint: "#EDE4FF",
     ink: "#6C3BD6",
   },
@@ -70,7 +72,7 @@ export const ROOMS: Room[] = [
     tagline: "From the first coffee",
     description:
       "Small appliances that do one thing exceptionally well, plus the sensors and speakers that keep the busiest room in the house running.",
-    image: "/images/room-kitchen.png",
+    image: assetUrl("/images/room-kitchen.webp"),
     tint: "#BDEEDC",
     ink: "#1B7A5A",
   },
@@ -81,7 +83,7 @@ export const ROOMS: Room[] = [
     tagline: "Light that ends the day",
     description:
       "Warm dimmable lighting, clean air and audio soft enough for the last hour of the evening. Technology that knows when to disappear.",
-    image: "/images/room-bedroom.png",
+    image: assetUrl("/images/room-bedroom.webp"),
     tint: "#F1E7FF",
     ink: "#7A4FD6",
   },
@@ -92,7 +94,7 @@ export const ROOMS: Room[] = [
     tagline: "Terrace, garden, front door",
     description:
       "Weatherproof security, portable sound and power that follows you outside. The house does not stop at the front door.",
-    image: "/images/room-outdoor.png",
+    image: assetUrl("/images/room-outdoor.webp"),
     tint: "#DFF6EA",
     ink: "#1B7A5A",
   },
@@ -100,31 +102,31 @@ export const ROOMS: Room[] = [
 
 const img = {
   headphones:
-    "https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/headphones.webp"),
   laptop:
-    "https://images.pexels.com/photos/943596/pexels-photo-943596.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/laptop.webp"),
   monitor:
-    "https://images.pexels.com/photos/7057/desk-office-computer-imac.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/monitor.webp"),
   mouse:
-    "https://images.pexels.com/photos/6932748/pexels-photo-6932748.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/mouse.webp"),
   speaker:
-    "https://images.pexels.com/photos/12021852/pexels-photo-12021852.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/speaker.webp"),
   console:
-    "https://images.pexels.com/photos/4523006/pexels-photo-4523006.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/console.webp"),
   coffee:
-    "https://images.pexels.com/photos/20007217/pexels-photo-20007217.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/coffee.webp"),
   camera:
-    "https://images.pexels.com/photos/24346971/pexels-photo-24346971.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  tv: "https://images.pexels.com/photos/14715808/pexels-photo-14715808.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/camera.webp"),
+  tv: assetUrl("/images/tv.webp"),
   keyboard:
-    "https://images.pexels.com/photos/3812048/pexels-photo-3812048.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/keyboard.webp"),
   lamp: "https://images.pexels.com/photos/40493746/pexels-photo-40493746.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
   purifier:
-    "https://images.pexels.com/photos/31726758/pexels-photo-31726758.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/purifier.webp"),
   gamingPc:
-    "https://images.pexels.com/photos/7858742/pexels-photo-7858742.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/gamingPc.webp"),
   smartSpeaker:
-    "https://images.pexels.com/photos/36326800/pexels-photo-36326800.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    assetUrl("/images/smartSpeaker.webp"),
 };
 
 export const PRODUCTS: Product[] = [

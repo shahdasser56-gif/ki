@@ -1,5 +1,7 @@
 "use client";
 
+import { assetUrl } from "@/lib/deployment";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -201,13 +203,13 @@ export function MobileHome() {
 
           <div className="relative mt-1">
             <HouseMap
-              image="/images/house-hero.png"
+              image={assetUrl("/images/house-hero.webp")}
               zones={HERO_ZONES}
               hotspots={HERO_HOTSPOTS.slice(0, 5)}
               compact
               onZoneClick={(slug) => router.push(`/mobile/room/${slug}`)}
               onHotspotClick={(id) => openProduct(id)}
-              className="aspect-[3/2] w-full"
+              className="aspect-[5/4] w-full"
             />
           </div>
 

@@ -133,8 +133,8 @@ button {
     stroke 0.22s cubic-bezier(0.2, 0.7, 0.3, 1);
   cursor: pointer;
 }
-.zone-group:hover .zone-shape,
-.zone-group[data-active="true"] .zone-shape {
+.zone-shape:hover,
+.zone-shape[data-active="true"] {
   fill: rgba(72, 91, 255, 0.1);
   stroke: rgba(72, 91, 255, 0.75);
 }

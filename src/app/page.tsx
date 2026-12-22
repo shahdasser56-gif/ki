@@ -1,5 +1,7 @@
 "use client";
 
+import { assetUrl } from "@/lib/deployment";
+
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,7 +59,7 @@ export default function HomePage() {
     const base = PRODUCTS.filter((p) =>
       tab === "all" ? true : p.tags.includes(tab as Product["tags"][number]),
     );
-    return base.slice(0, 8);
+    return base;
   }, [tab]);
 
   return (
@@ -140,12 +142,12 @@ export default function HomePage() {
               <div className="relative lg:-mr-24 xl:-mr-32">
                 <div className="house-float">
                   <HouseMap
-                    image="/images/house-hero.png"
+                    image={assetUrl("/images/house-hero.webp")}
                     zones={HERO_ZONES}
                     hotspots={HERO_HOTSPOTS}
                     onZoneClick={(slug) => router.push(`/room/${slug}`)}
                     onHotspotClick={(id) => openProduct(id)}
-                    className="aspect-[3/2] w-full"
+                    className="aspect-[5/4] w-full"
                   />
                 </div>
                 <div className="pointer-events-none absolute bottom-2 left-2 flex items-center gap-2 rounded-full border border-line bg-white/80 px-4 py-2 backdrop-blur">
@@ -339,7 +341,7 @@ export default function HomePage() {
 
                 <div className="relative h-[320px] lg:h-[430px]">
                   <SmartImage
-                    src="/images/house-hero.png"
+                    src={assetUrl("/images/house-hero.webp")}
                     alt="TECHVERSE smart home model"
                     label="TECHVERSE"
                     className="absolute inset-0 h-full w-full object-contain object-bottom mix-blend-multiply lg:scale-110"

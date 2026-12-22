@@ -20,25 +20,21 @@ export type Hotspot = {
  * Room zones on the cutaway house render (percent coordinates).
  * ------------------------------------------------------------------ */
 export const HERO_ZONES: Zone[] = [
-  { slug: "home-office", points: "10,16 36,12.5 36,42 10,46", label: { x: 9, y: 6 } },
-  { slug: "gaming-room", points: "37,13.5 58,16 58,45 37,43", label: { x: 38, y: 6.5 } },
-  { slug: "outdoor", points: "70,29 99,33 99,55 70,50", label: { x: 74, y: 21 } },
-  { slug: "living-room", points: "7,46 34,43 34,81 7,85", label: { x: 6, y: 38 } },
-  { slug: "kitchen", points: "35,44 61,47 61,85 35,81", label: { x: 37, y: 36.5 } },
-  { slug: "bedroom", points: "62,50 92,53 92,91 62,85", label: { x: 64, y: 43 } },
+  { slug: "bedroom", points: "4,13 37,13 37,46 4,46", label: { x: 5, y: 13 } },
+  { slug: "home-office", points: "38,8 69,8 69,46 38,46", label: { x: 39, y: 8 } },
+  { slug: "gaming-room", points: "70,15 98,15 98,46 70,46", label: { x: 71, y: 15 } },
+  { slug: "kitchen", points: "3,48 33,48 33,86 3,86", label: { x: 4, y: 48 } },
+  { slug: "living-room", points: "34,48 78,48 78,91 34,91", label: { x: 35, y: 48 } },
+  { slug: "outdoor", points: "79,50 98,50 98,88 79,88", label: { x: 80, y: 50 } },
 ];
 
 export const HERO_HOTSPOTS: Hotspot[] = [
-  { id: "p-macbook", x: 16.5, y: 27.5 },
-  { id: "p-monitor", x: 20.5, y: 24.5 },
-  { id: "p-keyboard", x: 21, y: 30.5 },
-  { id: "p-lights", x: 47, y: 21 },
-  { id: "p-gamingpc", x: 56, y: 29 },
-  { id: "p-tv", x: 21.5, y: 53 },
-  { id: "p-speaker", x: 15, y: 54 },
-  { id: "p-coffee", x: 43, y: 60 },
-  { id: "p-smart-speaker", x: 84, y: 67 },
-  { id: "p-outdoor-cam", x: 88, y: 27 },
+  { id: "p-headphones", x: 14, y: 35 },
+  { id: "p-monitor", x: 54, y: 27 },
+  { id: "p-gamingpc", x: 86, y: 32 },
+  { id: "p-coffee", x: 15, y: 64 },
+  { id: "p-tv", x: 66, y: 59 },
+  { id: "p-outdoor-cam", x: 86, y: 72 },
 ];
 
 export const ROOM_HOTSPOTS: Record<string, Hotspot[]> = {

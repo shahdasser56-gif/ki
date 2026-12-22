@@ -1,0 +1,55 @@
+name: Publish TECHVERSE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+      - run: npm install --no-audit --no-fund
+      - name: Export desktop and mobile storefronts
+        env:
+          NEXT_PUBLIC_STATIC_DEMO: "true"
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          # Pages serves static files. The original API stays in the repository for Node deployments.
+          mv src/app/api "$RUNNER_TEMP/techverse-api"
+          npm run build
+          test -s out/index.html
+          test -s out/images/house-hero.webp
+          for room in living-room home-office gaming-room kitchen bedroom outdoor; do
+            test -s "out/room/$room/index.html"
+            test -s "out/mobile/room/$room/index.html"
+          done
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,7 +1,8 @@
 "use client";
 
+import { useRoomSelection } from "@/lib/room-selection";
+
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
@@ -30,11 +31,11 @@ export function MobileRoom({ slug }: { slug: string }) {
   const router = useRouter();
   const room = roomBySlug(slug) ?? roomBySlug("home-office")!;
   const roomProducts = productsInRoom(room.slug);
-  const { addToCart, openProduct, setCartOpen, cartCount, isWished, toggleWishlist, hydrated } =
+  const { addToCart, openProduct, setCartOpen, cartCount, isWished, toggleWishlist, hydrated, notify } =
     useShop();
 
   const [chip, setChip] = useState("All");
-  const [selection, setSelection] = useState<Record<string, number>>({});
+  const { selection, setSelection, saveRoom } = useRoomSelection(slug, notify);
   const [sheet, setSheet] = useState<string | null>(null);
   const [color, setColor] = useState(0);
   const [sheetQty, setSheetQty] = useState(1);
@@ -361,13 +362,14 @@ export function MobileRoom({ slug }: { slug: string }) {
               Save the {room.name.toLowerCase()} for later.
             </p>
           </div>
-          <Link
-            href="/mobile"
+          <button
+            type="button"
+            onClick={saveRoom}
             className="btn btn-ghost rounded-full px-4 py-2.5 text-[11px]"
           >
             <Check className="h-3 w-3" />
             Save Room
-          </Link>
+          </button>
         </div>
 
         <button
