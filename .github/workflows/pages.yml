@@ -33,7 +33,7 @@ jobs:
           mv src/app/api "$RUNNER_TEMP/techverse-api"
           npm run build
           test -s out/index.html
-          test -s out/images/house-hero.webp
+          test -s out/images/house-arena.webp
           for room in living-room home-office gaming-room kitchen bedroom outdoor; do
             test -s "out/room/$room/index.html"
             test -s "out/mobile/room/$room/index.html"

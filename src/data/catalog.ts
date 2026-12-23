@@ -101,32 +101,20 @@ export const ROOMS: Room[] = [
 ];
 
 const img = {
-  headphones:
-    assetUrl("/images/headphones.webp"),
-  laptop:
-    assetUrl("/images/laptop.webp"),
-  monitor:
-    assetUrl("/images/monitor.webp"),
-  mouse:
-    assetUrl("/images/mouse.webp"),
-  speaker:
-    assetUrl("/images/speaker.webp"),
-  console:
-    assetUrl("/images/console.webp"),
-  coffee:
-    assetUrl("/images/coffee.webp"),
-  camera:
-    assetUrl("/images/camera.webp"),
-  tv: assetUrl("/images/tv.webp"),
-  keyboard:
-    assetUrl("/images/keyboard.webp"),
-  lamp: "https://images.pexels.com/photos/40493746/pexels-photo-40493746.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  purifier:
-    assetUrl("/images/purifier.webp"),
-  gamingPc:
-    assetUrl("/images/gamingPc.webp"),
-  smartSpeaker:
-    assetUrl("/images/smartSpeaker.webp"),
+  headphones: assetUrl("/images/headphones.jpg"),
+  laptop: assetUrl("/images/laptop.jpg"),
+  monitor: assetUrl("/images/monitor.jpg"),
+  mouse: assetUrl("/images/mouse.jpg"),
+  speaker: assetUrl("/images/speaker.jpg"),
+  console: assetUrl("/images/console.jpg"),
+  coffee: assetUrl("/images/coffee.jpg"),
+  camera: assetUrl("/images/camera.jpg"),
+  tv: assetUrl("/images/tv.jpg"),
+  keyboard: assetUrl("/images/keyboard.jpg"),
+  lamp: assetUrl("/images/lamp.jpg"),
+  purifier: assetUrl("/images/purifier.jpg"),
+  gamingPc: assetUrl("/images/gamingPc.jpg"),
+  smartSpeaker: assetUrl("/images/smartSpeaker.jpg"),
 };
 
 export const PRODUCTS: Product[] = [

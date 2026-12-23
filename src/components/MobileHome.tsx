@@ -203,13 +203,13 @@ export function MobileHome() {
 
           <div className="relative mt-1">
             <HouseMap
-              image={assetUrl("/images/house-hero.webp")}
+              image={assetUrl("/images/house-arena.webp")}
               zones={HERO_ZONES}
               hotspots={HERO_HOTSPOTS.slice(0, 5)}
               compact
               onZoneClick={(slug) => router.push(`/mobile/room/${slug}`)}
               onHotspotClick={(id) => openProduct(id)}
-              className="aspect-[5/4] w-full"
+              className="aspect-[3/2] w-full"
             />
           </div>
 
